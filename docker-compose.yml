@@ -1,0 +1,89 @@
+# Ambiente da Calango Agro: Postgres, servidor Prefect e workers num work pool.
+#
+# Subir:      docker compose up -d --build
+# Deploy:     docker compose run --rm cli bash scripts/deploy.sh
+# Exportar:   docker compose run --rm cli python scripts/exportar_resultado.py
+
+x-prefect-cliente: &prefect-cliente
+  # Variáveis comuns a todo container que fala com o servidor Prefect.
+  PREFECT_API_URL: http://prefect-server:4200/api
+  # URL do banco de auditoria. Em produção, mover para um Secret Block; no
+  # laboratório a senha é local e não dá acesso a nenhum serviço externo.
+  CALANGO_DB_URL: postgresql://calango:calango@postgres:5432/calango
+
+services:
+  postgres:
+    # Um único Postgres com duas bases: "prefect" guarda o estado do
+    # orquestrador e "calango" guarda os resultados para auditoria.
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: prefect
+      POSTGRES_PASSWORD: prefect
+      POSTGRES_DB: prefect
+    volumes:
+      - postgres-dados:/var/lib/postgresql/data
+      # Executado apenas na primeira inicialização do volume.
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U prefect -d prefect"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  prefect-server:
+    image: prefecthq/prefect:3.7.6-python3.12
+    command: prefect server start --host 0.0.0.0
+    environment:
+      PREFECT_API_DATABASE_CONNECTION_URL: postgresql+asyncpg://prefect:prefect@postgres:5432/prefect
+      PREFECT_SERVER_API_HOST: 0.0.0.0
+      # Endereço que o navegador usa para chamar a API.
+      PREFECT_UI_API_URL: http://localhost:4200/api
+      PREFECT_SERVER_ANALYTICS_ENABLED: "false"
+    ports:
+      - "4200:4200"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:4200/api/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  worker:
+    # Imagem construída a partir do Dockerfile, com o código dos flows.
+    build: .
+    image: calango-agro-worker:1.0
+    # O worker do tipo process executa cada flow run em um subprocesso do
+    # próprio container, usando o código que já está na imagem.
+    command: prefect worker start --pool calango-agro --type process
+    environment:
+      <<: *prefect-cliente
+    # Duas réplicas: se uma cair, a outra continua consumindo o work pool, e
+    # a coleta e a indenização podem rodar em containers diferentes.
+    deploy:
+      replicas: 2
+    depends_on:
+      prefect-server:
+        condition: service_healthy
+    restart: unless-stopped
+
+  cli:
+    # Container de uso pontual para deploy e exportação. O perfil "ferramentas"
+    # impede que ele suba junto com "docker compose up".
+    image: calango-agro-worker:1.0
+    profiles: ["ferramentas"]
+    environment:
+      <<: *prefect-cliente
+      # Repassada do arquivo .env do host apenas para registrar o Secret Block.
+      OWM_API_KEY: ${OWM_API_KEY:-}
+    volumes:
+      - ./output:/opt/prefect/calango/output
+    depends_on:
+      prefect-server:
+        condition: service_healthy
+
+volumes:
+  postgres-dados:

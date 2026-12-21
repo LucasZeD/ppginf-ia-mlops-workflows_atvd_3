@@ -1,0 +1,123 @@
+id_execucao,municipio,uf,situacao,motivo,chuva_30d_mm,chuva_prev_7d_mm,temp_open_meteo_c,temp_openweathermap_c,divergencia_c,gravado_em
+82370fae-6ac4-4fc5-8366-46159cd6752f,Araxá,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Araxá,240.2,10.8,21.9,,,2026-12-21T01:16:14.948291+00:00
+82370fae-6ac4-4fc5-8366-46159cd6752f,Divinópolis,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Divinópolis,211.0,4.3,23.3,,,2026-12-21T01:16:14.948291+00:00
+82370fae-6ac4-4fc5-8366-46159cd6752f,Governador Valadares,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Governador Valadares,112.7,0.1,30.0,,,2026-12-21T01:16:14.948291+00:00
+82370fae-6ac4-4fc5-8366-46159cd6752f,Guaxupé,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Guaxupé,305.0,17.6,21.0,,,2026-12-21T01:16:14.948291+00:00
+82370fae-6ac4-4fc5-8366-46159cd6752f,Janaúba,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Janaúba,75.8,0.0,29.3,,,2026-12-21T01:16:14.948291+00:00
+82370fae-6ac4-4fc5-8366-46159cd6752f,Januária,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Januária,43.5,0.8,28.4,,,2026-12-21T01:16:14.948291+00:00
+82370fae-6ac4-4fc5-8366-46159cd6752f,Juiz de Fora,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Juiz de Fora,236.8,12.4,22.6,,,2026-12-21T01:16:14.948291+00:00
+82370fae-6ac4-4fc5-8366-46159cd6752f,Lavras,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Lavras,254.7,9.6,20.6,,,2026-12-21T01:16:14.948291+00:00
+82370fae-6ac4-4fc5-8366-46159cd6752f,Montes Claros,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Montes Claros,81.9,0.0,24.9,,,2026-12-21T01:16:14.948291+00:00
+82370fae-6ac4-4fc5-8366-46159cd6752f,Paracatu,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Paracatu,125.2,10.3,23.2,,,2026-12-21T01:16:14.948291+00:00
+82370fae-6ac4-4fc5-8366-46159cd6752f,Patos de Minas,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Patos de Minas,172.8,9.6,23.5,,,2026-12-21T01:16:14.948291+00:00
+82370fae-6ac4-4fc5-8366-46159cd6752f,Patrocínio,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Patrocínio,211.7,11.3,21.2,,,2026-12-21T01:16:14.948291+00:00
+82370fae-6ac4-4fc5-8366-46159cd6752f,Poços de Caldas,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Poços de Caldas,244.8,12.6,20.1,,,2026-12-21T01:16:14.948291+00:00
+82370fae-6ac4-4fc5-8366-46159cd6752f,Sete Lagoas,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Sete Lagoas,227.9,3.8,23.8,,,2026-12-21T01:16:14.948291+00:00
+82370fae-6ac4-4fc5-8366-46159cd6752f,Teófilo Otoni,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Teófilo Otoni,94.6,0.0,26.7,,,2026-12-21T01:16:14.948291+00:00
+82370fae-6ac4-4fc5-8366-46159cd6752f,Três Corações,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Três Corações,273.0,11.4,20.5,,,2026-12-21T01:16:14.948291+00:00
+82370fae-6ac4-4fc5-8366-46159cd6752f,Uberaba,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Uberaba,218.1,14.2,23.0,,,2026-12-21T01:16:14.948291+00:00
+82370fae-6ac4-4fc5-8366-46159cd6752f,Uberlândia,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Uberlândia,194.8,6.4,23.4,,,2026-12-21T01:16:14.948291+00:00
+82370fae-6ac4-4fc5-8366-46159cd6752f,Unaí,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Unaí,136.9,4.0,24.2,,,2026-12-21T01:16:14.948291+00:00
+82370fae-6ac4-4fc5-8366-46159cd6752f,Varginha,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Varginha,243.6,13.4,20.5,,,2026-12-21T01:16:14.948291+00:00
+c71b4302-527f-4cf1-91f2-43c34821ed6a,Araxá,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Araxá,240.2,10.8,21.9,,,2026-12-21T01:26:20.555811+00:00
+c71b4302-527f-4cf1-91f2-43c34821ed6a,Divinópolis,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Divinópolis,211.0,4.3,23.3,,,2026-12-21T01:26:20.555811+00:00
+c71b4302-527f-4cf1-91f2-43c34821ed6a,Governador Valadares,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Governador Valadares,112.7,0.1,30.0,,,2026-12-21T01:26:20.555811+00:00
+c71b4302-527f-4cf1-91f2-43c34821ed6a,Guaxupé,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Guaxupé,305.0,17.6,21.0,,,2026-12-21T01:26:20.555811+00:00
+c71b4302-527f-4cf1-91f2-43c34821ed6a,Janaúba,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Janaúba,75.8,0.0,29.3,,,2026-12-21T01:26:20.555811+00:00
+c71b4302-527f-4cf1-91f2-43c34821ed6a,Januária,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Januária,43.5,0.8,28.4,,,2026-12-21T01:26:20.555811+00:00
+c71b4302-527f-4cf1-91f2-43c34821ed6a,Juiz de Fora,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Juiz de Fora,236.8,12.4,22.6,,,2026-12-21T01:26:20.555811+00:00
+c71b4302-527f-4cf1-91f2-43c34821ed6a,Lavras,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Lavras,254.7,9.6,20.6,,,2026-12-21T01:26:20.555811+00:00
+c71b4302-527f-4cf1-91f2-43c34821ed6a,Montes Claros,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Montes Claros,81.9,0.0,24.9,,,2026-12-21T01:26:20.555811+00:00
+c71b4302-527f-4cf1-91f2-43c34821ed6a,Paracatu,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Paracatu,125.2,10.3,23.2,,,2026-12-21T01:26:20.555811+00:00
+c71b4302-527f-4cf1-91f2-43c34821ed6a,Patos de Minas,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Patos de Minas,172.8,9.6,23.5,,,2026-12-21T01:26:20.555811+00:00
+c71b4302-527f-4cf1-91f2-43c34821ed6a,Patrocínio,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Patrocínio,211.7,11.3,21.2,,,2026-12-21T01:26:20.555811+00:00
+c71b4302-527f-4cf1-91f2-43c34821ed6a,Poços de Caldas,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Poços de Caldas,244.8,12.6,20.1,,,2026-12-21T01:26:20.555811+00:00
+c71b4302-527f-4cf1-91f2-43c34821ed6a,Sete Lagoas,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Sete Lagoas,227.9,3.8,23.8,,,2026-12-21T01:26:20.555811+00:00
+c71b4302-527f-4cf1-91f2-43c34821ed6a,Teófilo Otoni,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Teófilo Otoni,94.6,0.0,26.7,,,2026-12-21T01:26:20.555811+00:00
+c71b4302-527f-4cf1-91f2-43c34821ed6a,Três Corações,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Três Corações,273.0,11.4,20.5,,,2026-12-21T01:26:20.555811+00:00
+c71b4302-527f-4cf1-91f2-43c34821ed6a,Uberaba,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Uberaba,218.1,14.2,23.0,,,2026-12-21T01:26:20.555811+00:00
+c71b4302-527f-4cf1-91f2-43c34821ed6a,Uberlândia,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Uberlândia,194.8,6.4,23.4,,,2026-12-21T01:26:20.555811+00:00
+c71b4302-527f-4cf1-91f2-43c34821ed6a,Unaí,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Unaí,136.9,4.0,24.2,,,2026-12-21T01:26:20.555811+00:00
+c71b4302-527f-4cf1-91f2-43c34821ed6a,Varginha,MG,falha,OpenWeatherMap: HTTP 401 ao consultar Varginha,243.6,13.4,20.5,,,2026-12-21T01:26:20.555811+00:00
+f685a4b2-f56f-4500-ad1e-c4486f68e5a9,Araxá,MG,ok,,240.2,10.8,21.8,19.82,1.98,2026-12-21T01:32:28.999042+00:00
+f685a4b2-f56f-4500-ad1e-c4486f68e5a9,Cadastro Inválido,MG,falha,Open-Meteo: HTTP 400 ao consultar Cadastro Inválido; OpenWeatherMap: HTTP 400 ao consultar Cadastro Inválido,,,,,,2026-12-21T01:32:28.999042+00:00
+f685a4b2-f56f-4500-ad1e-c4486f68e5a9,Divinópolis,MG,ok,,211.0,4.3,23.2,20.84,2.36,2026-12-21T01:32:28.999042+00:00
+f685a4b2-f56f-4500-ad1e-c4486f68e5a9,Governador Valadares,MG,suspeito,divergência de 5.1 °C entre as fontes (limite 3 °C),112.7,0.1,29.8,24.72,5.08,2026-12-21T01:32:28.999042+00:00
+f685a4b2-f56f-4500-ad1e-c4486f68e5a9,Guaxupé,MG,ok,,305.0,17.6,20.9,20.54,0.36,2026-12-21T01:32:28.999042+00:00
+f685a4b2-f56f-4500-ad1e-c4486f68e5a9,Janaúba,MG,suspeito,divergência de 4.9 °C entre as fontes (limite 3 °C),75.8,0.0,29.1,24.19,4.91,2026-12-21T01:32:28.999042+00:00
+f685a4b2-f56f-4500-ad1e-c4486f68e5a9,Januária,MG,suspeito,divergência de 4.1 °C entre as fontes (limite 3 °C),43.5,0.8,28.3,24.2,4.1,2026-12-21T01:32:28.999042+00:00
+f685a4b2-f56f-4500-ad1e-c4486f68e5a9,Juiz de Fora,MG,ok,,236.8,12.4,22.6,21.15,1.45,2026-12-21T01:32:28.999042+00:00
+f685a4b2-f56f-4500-ad1e-c4486f68e5a9,Lavras,MG,ok,,254.7,9.6,20.5,20.34,0.16,2026-12-21T01:32:28.999042+00:00
+f685a4b2-f56f-4500-ad1e-c4486f68e5a9,Montes Claros,MG,ok,,81.9,0.0,24.7,24.88,0.18,2026-12-21T01:32:28.999042+00:00
+f685a4b2-f56f-4500-ad1e-c4486f68e5a9,Paracatu,MG,ok,,125.2,10.3,23.0,21.76,1.24,2026-12-21T01:32:28.999042+00:00
+f685a4b2-f56f-4500-ad1e-c4486f68e5a9,Patos de Minas,MG,ok,,172.8,9.6,23.4,21.32,2.08,2026-12-21T01:32:28.999042+00:00
+f685a4b2-f56f-4500-ad1e-c4486f68e5a9,Patrocínio,MG,ok,,211.7,11.3,21.1,19.96,1.14,2026-12-21T01:32:28.999042+00:00
+f685a4b2-f56f-4500-ad1e-c4486f68e5a9,Poços de Caldas,MG,ok,,244.8,12.6,20.0,19.27,0.73,2026-12-21T01:32:28.999042+00:00
+f685a4b2-f56f-4500-ad1e-c4486f68e5a9,Sete Lagoas,MG,ok,,227.9,3.8,23.8,21.84,1.96,2026-12-21T01:32:28.999042+00:00
+f685a4b2-f56f-4500-ad1e-c4486f68e5a9,Teófilo Otoni,MG,suspeito,divergência de 4.9 °C entre as fontes (limite 3 °C),94.6,0.0,26.3,21.45,4.85,2026-12-21T01:32:28.999042+00:00
+f685a4b2-f56f-4500-ad1e-c4486f68e5a9,Três Corações,MG,ok,,273.0,11.4,20.4,19.58,0.82,2026-12-21T01:32:28.999042+00:00
+f685a4b2-f56f-4500-ad1e-c4486f68e5a9,Uberaba,MG,ok,,218.1,14.2,22.3,23.34,1.04,2026-12-21T01:32:28.999042+00:00
+f685a4b2-f56f-4500-ad1e-c4486f68e5a9,Uberlândia,MG,ok,,194.8,6.4,23.4,23.56,0.16,2026-12-21T01:32:28.999042+00:00
+f685a4b2-f56f-4500-ad1e-c4486f68e5a9,Unaí,MG,ok,,136.9,4.0,24.2,24.6,0.4,2026-12-21T01:32:28.999042+00:00
+f685a4b2-f56f-4500-ad1e-c4486f68e5a9,Varginha,MG,ok,,243.6,13.4,20.3,19.77,0.53,2026-12-21T01:32:28.999042+00:00
+9eeab879-1ce7-4b35-ba13-356ea67f949d,Araxá,MG,ok,,240.2,10.8,21.8,19.82,1.98,2026-12-21T01:34:11.318153+00:00
+9eeab879-1ce7-4b35-ba13-356ea67f949d,Divinópolis,MG,ok,,211.0,4.3,23.2,20.84,2.36,2026-12-21T01:34:11.318153+00:00
+9eeab879-1ce7-4b35-ba13-356ea67f949d,Governador Valadares,MG,suspeito,divergência de 5.1 °C entre as fontes (limite 3 °C),112.7,0.1,29.8,24.72,5.08,2026-12-21T01:34:11.318153+00:00
+9eeab879-1ce7-4b35-ba13-356ea67f949d,Guaxupé,MG,ok,,305.0,17.6,20.9,20.54,0.36,2026-12-21T01:34:11.318153+00:00
+9eeab879-1ce7-4b35-ba13-356ea67f949d,Janaúba,MG,suspeito,divergência de 4.9 °C entre as fontes (limite 3 °C),75.8,0.0,29.1,24.19,4.91,2026-12-21T01:34:11.318153+00:00
+9eeab879-1ce7-4b35-ba13-356ea67f949d,Januária,MG,suspeito,divergência de 4.1 °C entre as fontes (limite 3 °C),43.5,0.8,28.3,24.2,4.1,2026-12-21T01:34:11.318153+00:00
+9eeab879-1ce7-4b35-ba13-356ea67f949d,Juiz de Fora,MG,ok,,236.8,12.4,22.6,21.15,1.45,2026-12-21T01:34:11.318153+00:00
+9eeab879-1ce7-4b35-ba13-356ea67f949d,Lavras,MG,ok,,254.7,9.6,20.5,20.12,0.38,2026-12-21T01:34:11.318153+00:00
+9eeab879-1ce7-4b35-ba13-356ea67f949d,Montes Claros,MG,ok,,81.9,0.0,24.7,25.04,0.34,2026-12-21T01:34:11.318153+00:00
+9eeab879-1ce7-4b35-ba13-356ea67f949d,Paracatu,MG,ok,,125.2,10.3,23.0,22.07,0.93,2026-12-21T01:34:11.318153+00:00
+9eeab879-1ce7-4b35-ba13-356ea67f949d,Patos de Minas,MG,ok,,172.8,9.6,23.4,21.44,1.96,2026-12-21T01:34:11.318153+00:00
+9eeab879-1ce7-4b35-ba13-356ea67f949d,Patrocínio,MG,ok,,211.7,11.3,21.1,19.96,1.14,2026-12-21T01:34:11.318153+00:00
+9eeab879-1ce7-4b35-ba13-356ea67f949d,Poços de Caldas,MG,ok,,244.8,12.6,20.0,19.42,0.58,2026-12-21T01:34:11.318153+00:00
+9eeab879-1ce7-4b35-ba13-356ea67f949d,Sete Lagoas,MG,ok,,227.9,3.8,23.8,21.84,1.96,2026-12-21T01:34:11.318153+00:00
+9eeab879-1ce7-4b35-ba13-356ea67f949d,Teófilo Otoni,MG,suspeito,divergência de 4.9 °C entre as fontes (limite 3 °C),94.6,0.0,26.3,21.45,4.85,2026-12-21T01:34:11.318153+00:00
+9eeab879-1ce7-4b35-ba13-356ea67f949d,Três Corações,MG,ok,,273.0,11.4,20.4,19.58,0.82,2026-12-21T01:34:11.318153+00:00
+9eeab879-1ce7-4b35-ba13-356ea67f949d,Uberaba,MG,ok,,218.1,14.2,22.3,23.34,1.04,2026-12-21T01:34:11.318153+00:00
+9eeab879-1ce7-4b35-ba13-356ea67f949d,Uberlândia,MG,ok,,194.8,6.4,23.4,23.56,0.16,2026-12-21T01:34:11.318153+00:00
+9eeab879-1ce7-4b35-ba13-356ea67f949d,Unaí,MG,ok,,136.9,4.0,24.2,24.6,0.4,2026-12-21T01:34:11.318153+00:00
+9eeab879-1ce7-4b35-ba13-356ea67f949d,Varginha,MG,ok,,243.6,13.4,20.3,19.77,0.53,2026-12-21T01:34:11.318153+00:00
+e32818da-e30c-49b5-aee5-f124a2ed1c53,Araxá,MG,ok,,240.2,10.8,21.8,19.82,1.98,2026-12-21T01:36:33.229866+00:00
+e32818da-e30c-49b5-aee5-f124a2ed1c53,Cadastro Inválido,MG,falha,Open-Meteo: HTTP 400 ao consultar Cadastro Inválido; OpenWeatherMap: HTTP 400 ao consultar Cadastro Inválido,,,,,,2026-12-21T01:36:33.229866+00:00
+e32818da-e30c-49b5-aee5-f124a2ed1c53,Divinópolis,MG,ok,,211.0,4.3,23.2,20.84,2.36,2026-12-21T01:36:33.229866+00:00
+e32818da-e30c-49b5-aee5-f124a2ed1c53,Governador Valadares,MG,suspeito,divergência de 5.7 °C entre as fontes (limite 3 °C),112.7,0.1,29.8,24.14,5.66,2026-12-21T01:36:33.229866+00:00
+e32818da-e30c-49b5-aee5-f124a2ed1c53,Guaxupé,MG,ok,,305.0,17.6,20.9,20.54,0.36,2026-12-21T01:36:33.229866+00:00
+e32818da-e30c-49b5-aee5-f124a2ed1c53,Janaúba,MG,suspeito,divergência de 4.9 °C entre as fontes (limite 3 °C),75.8,0.0,29.1,24.19,4.91,2026-12-21T01:36:33.229866+00:00
+e32818da-e30c-49b5-aee5-f124a2ed1c53,Januária,MG,suspeito,divergência de 4.1 °C entre as fontes (limite 3 °C),43.5,0.8,28.3,24.2,4.1,2026-12-21T01:36:33.229866+00:00
+e32818da-e30c-49b5-aee5-f124a2ed1c53,Juiz de Fora,MG,ok,,236.8,12.4,22.6,21.15,1.45,2026-12-21T01:36:33.229866+00:00
+e32818da-e30c-49b5-aee5-f124a2ed1c53,Lavras,MG,ok,,254.7,9.6,20.5,20.34,0.16,2026-12-21T01:36:33.229866+00:00
+e32818da-e30c-49b5-aee5-f124a2ed1c53,Montes Claros,MG,ok,,81.9,0.0,24.7,25.04,0.34,2026-12-21T01:36:33.229866+00:00
+e32818da-e30c-49b5-aee5-f124a2ed1c53,Paracatu,MG,ok,,125.2,10.3,23.0,21.76,1.24,2026-12-21T01:36:33.229866+00:00
+e32818da-e30c-49b5-aee5-f124a2ed1c53,Patos de Minas,MG,ok,,172.8,9.6,23.4,21.32,2.08,2026-12-21T01:36:33.229866+00:00
+e32818da-e30c-49b5-aee5-f124a2ed1c53,Patrocínio,MG,ok,,211.7,11.3,21.1,19.96,1.14,2026-12-21T01:36:33.229866+00:00
+e32818da-e30c-49b5-aee5-f124a2ed1c53,Poços de Caldas,MG,ok,,244.8,12.6,20.0,19.42,0.58,2026-12-21T01:36:33.229866+00:00
+e32818da-e30c-49b5-aee5-f124a2ed1c53,Sete Lagoas,MG,ok,,227.9,3.8,23.8,21.77,2.03,2026-12-21T01:36:33.229866+00:00
+e32818da-e30c-49b5-aee5-f124a2ed1c53,Teófilo Otoni,MG,suspeito,divergência de 4.9 °C entre as fontes (limite 3 °C),94.6,0.0,26.3,21.45,4.85,2026-12-21T01:36:33.229866+00:00
+e32818da-e30c-49b5-aee5-f124a2ed1c53,Três Corações,MG,ok,,273.0,11.4,20.4,19.58,0.82,2026-12-21T01:36:33.229866+00:00
+e32818da-e30c-49b5-aee5-f124a2ed1c53,Uberaba,MG,ok,,218.1,14.2,22.3,23.34,1.04,2026-12-21T01:36:33.229866+00:00
+e32818da-e30c-49b5-aee5-f124a2ed1c53,Uberlândia,MG,ok,,194.8,6.4,23.4,23.56,0.16,2026-12-21T01:36:33.229866+00:00
+e32818da-e30c-49b5-aee5-f124a2ed1c53,Unaí,MG,ok,,136.9,4.0,24.2,24.6,0.4,2026-12-21T01:36:33.229866+00:00
+e32818da-e30c-49b5-aee5-f124a2ed1c53,Varginha,MG,ok,,243.6,13.4,20.3,19.72,0.58,2026-12-21T01:36:33.229866+00:00
+761fb65c-370a-4345-8fde-1d54ca3b5d22,Araxá,MG,ok,,240.2,10.8,21.8,19.82,1.98,2026-12-21T01:37:40.502022+00:00
+761fb65c-370a-4345-8fde-1d54ca3b5d22,Divinópolis,MG,ok,,211.0,4.3,23.2,20.84,2.36,2026-12-21T01:37:40.502022+00:00
+761fb65c-370a-4345-8fde-1d54ca3b5d22,Governador Valadares,MG,suspeito,divergência de 5.7 °C entre as fontes (limite 3 °C),112.7,0.1,29.8,24.14,5.66,2026-12-21T01:37:40.502022+00:00
+761fb65c-370a-4345-8fde-1d54ca3b5d22,Guaxupé,MG,ok,,305.0,17.6,20.9,20.54,0.36,2026-12-21T01:37:40.502022+00:00
+761fb65c-370a-4345-8fde-1d54ca3b5d22,Janaúba,MG,suspeito,divergência de 4.9 °C entre as fontes (limite 3 °C),75.8,0.0,29.1,24.19,4.91,2026-12-21T01:37:40.502022+00:00
+761fb65c-370a-4345-8fde-1d54ca3b5d22,Januária,MG,suspeito,divergência de 4.1 °C entre as fontes (limite 3 °C),43.5,0.8,28.3,24.2,4.1,2026-12-21T01:37:40.502022+00:00
+761fb65c-370a-4345-8fde-1d54ca3b5d22,Juiz de Fora,MG,ok,,236.8,12.4,22.6,21.15,1.45,2026-12-21T01:37:40.502022+00:00
+761fb65c-370a-4345-8fde-1d54ca3b5d22,Lavras,MG,ok,,254.7,9.6,20.5,20.34,0.16,2026-12-21T01:37:40.502022+00:00
+761fb65c-370a-4345-8fde-1d54ca3b5d22,Montes Claros,MG,ok,,81.9,0.0,24.7,25.04,0.34,2026-12-21T01:37:40.502022+00:00
+761fb65c-370a-4345-8fde-1d54ca3b5d22,Paracatu,MG,ok,,125.2,10.3,23.0,21.76,1.24,2026-12-21T01:37:40.502022+00:00
+761fb65c-370a-4345-8fde-1d54ca3b5d22,Patos de Minas,MG,ok,,172.8,9.6,23.4,21.32,2.08,2026-12-21T01:37:40.502022+00:00
+761fb65c-370a-4345-8fde-1d54ca3b5d22,Patrocínio,MG,ok,,211.7,11.3,21.1,19.96,1.14,2026-12-21T01:37:40.502022+00:00
+761fb65c-370a-4345-8fde-1d54ca3b5d22,Poços de Caldas,MG,ok,,244.8,12.6,20.0,19.42,0.58,2026-12-21T01:37:40.502022+00:00
+761fb65c-370a-4345-8fde-1d54ca3b5d22,Sete Lagoas,MG,ok,,227.9,3.8,23.8,21.77,2.03,2026-12-21T01:37:40.502022+00:00
+761fb65c-370a-4345-8fde-1d54ca3b5d22,Teófilo Otoni,MG,suspeito,divergência de 4.9 °C entre as fontes (limite 3 °C),94.6,0.0,26.3,21.45,4.85,2026-12-21T01:37:40.502022+00:00
+761fb65c-370a-4345-8fde-1d54ca3b5d22,Três Corações,MG,ok,,273.0,11.4,20.4,19.58,0.82,2026-12-21T01:37:40.502022+00:00
+761fb65c-370a-4345-8fde-1d54ca3b5d22,Uberaba,MG,ok,,218.1,14.2,22.3,23.34,1.04,2026-12-21T01:37:40.502022+00:00
+761fb65c-370a-4345-8fde-1d54ca3b5d22,Uberlândia,MG,ok,,194.8,6.4,23.4,23.56,0.16,2026-12-21T01:37:40.502022+00:00
+761fb65c-370a-4345-8fde-1d54ca3b5d22,Unaí,MG,ok,,136.9,4.0,24.2,24.6,0.4,2026-12-21T01:37:40.502022+00:00
+761fb65c-370a-4345-8fde-1d54ca3b5d22,Varginha,MG,ok,,243.6,13.4,20.3,19.72,0.58,2026-12-21T01:37:40.502022+00:00

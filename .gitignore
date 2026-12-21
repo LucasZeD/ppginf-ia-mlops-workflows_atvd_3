@@ -1,0 +1,31 @@
+# Credenciais locais. A chave do OpenWeatherMap fica apenas no .env do host
+# e no Secret Block do servidor Prefect.
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Estado local do Prefect, caso algum comando seja executado fora do Docker
+.prefect/
+
+# Artefatos intermediários da compilação LaTeX (o PDF final fica na raiz)
+/relatorio/*.aux
+/relatorio/*.log
+/relatorio/*.out
+/relatorio/*.toc
+/relatorio/*.fls
+/relatorio/*.fdb_latexmk
+/relatorio/*.synctex.gz
+/relatorio/*.pdf
+
+# Editores e sistema operacional
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

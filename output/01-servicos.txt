@@ -1,0 +1,6 @@
+> docker compose ps
+NAME                                                IMAGE                                STATUS                    PORTS
+ppginf-ia-mlops-workflows_atvd_3-postgres-1         postgres:16-alpine                   Up 28 minutes (healthy)   5432/tcp
+ppginf-ia-mlops-workflows_atvd_3-prefect-server-1   prefecthq/prefect:3.7.6-python3.12   Up 28 minutes (healthy)   0.0.0.0:4200->4200/tcp, [::]:4200->4200/tcp
+ppginf-ia-mlops-workflows_atvd_3-worker-1           calango-agro-worker:1.0              Up 8 minutes              
+ppginf-ia-mlops-workflows_atvd_3-worker-2           calango-agro-worker:1.0              Up 8 minutes              

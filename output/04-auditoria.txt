@@ -1,0 +1,46 @@
+> docker compose exec postgres psql -U calango -d calango
+
+calango=> SELECT id_execucao, status, total_municipios AS munic, municipios_falha AS falha, municipios_suspeitos AS susp, to_char(finalizada_em AT TIME ZONE 'America/Sao_Paulo','HH24:MI:SS') AS fim FROM coleta_execucao WHERE data_referencia = '2026-12-20' ORDER BY iniciada_em;
+             id_execucao              | status  | munic | falha | susp |   fim    
+--------------------------------------+---------+-------+-------+------+----------
+ 82370fae-6ac4-4fc5-8366-46159cd6752f | falha   |    20 |    20 |    0 | 22:16:14
+ c71b4302-527f-4cf1-91f2-43c34821ed6a | falha   |    20 |    20 |    0 | 22:26:20
+ f685a4b2-f56f-4500-ad1e-c4486f68e5a9 | sucesso |    21 |     1 |    4 | 22:32:29
+ 9eeab879-1ce7-4b35-ba13-356ea67f949d | sucesso |    20 |     0 |    4 | 22:34:11
+ e32818da-e30c-49b5-aee5-f124a2ed1c53 | sucesso |    21 |     1 |    4 | 22:36:33
+ 761fb65c-370a-4345-8fde-1d54ca3b5d22 | sucesso |    20 |     0 |    4 | 22:37:40
+(6 rows)
+
+
+calango=> SELECT apolice, municipio, chuva_30d_mm AS acum, limite_chuva_mm AS limite, decisao, valor_indenizacao AS valor FROM decisao_apolice WHERE id_execucao_coleta = '761fb65c-370a-4345-8fde-1d54ca3b5d22' AND decisao <> 'sem_acao' ORDER BY decisao, apolice;
+ apolice  |      municipio       | acum  | limite |      decisao       | valor 
+----------+----------------------+-------+--------+--------------------+-------
+ AGR-0013 | Janaúba              |  75.8 |    150 | conferencia_manual |     0
+ AGR-0014 | Janaúba              |  75.8 |    190 | conferencia_manual |     0
+ AGR-0015 | Januária             |  43.5 |    160 | conferencia_manual |     0
+ AGR-0016 | Januária             |  43.5 |    130 | conferencia_manual |     0
+ AGR-0017 | Teófilo Otoni        |  94.6 |    130 | conferencia_manual |     0
+ AGR-0018 | Teófilo Otoni        |  94.6 |    160 | conferencia_manual |     0
+ AGR-0019 | Governador Valadares | 112.7 |    150 | conferencia_manual |     0
+ AGR-0020 | Governador Valadares | 112.7 |    110 | conferencia_manual |     0
+ AGR-0005 | Patos de Minas       | 172.8 |    180 | indenizacao        | 29750
+ AGR-0007 | Unaí                 | 136.9 |    200 | indenizacao        | 84000
+ AGR-0008 | Unaí                 | 136.9 |    160 | indenizacao        | 30000
+ AGR-0009 | Paracatu             | 125.2 |    160 | indenizacao        | 70000
+ AGR-0010 | Paracatu             | 125.2 |    185 | indenizacao        | 31500
+ AGR-0011 | Montes Claros        |  81.9 |    150 | indenizacao        | 17100
+ AGR-0012 | Montes Claros        |  81.9 |    185 | indenizacao        | 18200
+(15 rows)
+
+
+calango=> SELECT municipio, temp_open_meteo_c AS t_om, temp_openweathermap_c AS t_owm, dados_brutos->'openweathermap' AS resposta_owm FROM coleta_municipio WHERE id_execucao = '761fb65c-370a-4345-8fde-1d54ca3b5d22' AND municipio = 'Janaúba';
+ municipio | t_om | t_owm |                                    resposta_owm                                    
+-----------+------+-------+------------------------------------------------------------------------------------
+ Janaúba   | 29.1 | 24.19 | {"estacao": "Janaúba", "temperatura_c": 24.19, "instante_medicao_utc": 1797816724}
+(1 row)
+
+> ls output/2026-12-20
+17141	coleta_municipios.csv
+1176	coletas.csv
+182058	dados_brutos.json
+35658	decisoes_apolices.csv

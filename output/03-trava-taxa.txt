@@ -1,0 +1,13 @@
+> prefect gcl ls
+                                                                        Global Concurrency Limits                                                                         
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┓
+┃                                   ID ┃ Name                ┃ Active ┃ Limit ┃ Active Slots ┃ Slot Decay Per Second ┃ Created                          ┃ Updated        ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━┩
+│ bd20c69d-3e66-4960-8f26-e4d5752912f6 │ taxa-open-meteo     │ True   │ 5     │ 0            │ 2.0                   │ 2026-12-21T01:25:31.988736+00:00 │ 1 minute ago   │
+│ 6b3b3e52-3f4c-4166-933b-a8dde08cf008 │ taxa-openweathermap │ True   │ 5     │ 0            │ 0.8                   │ 2026-12-21T01:25:30.503575+00:00 │ 53 seconds ago │
+└──────────────────────────────────────┴─────────────────────┴────────┴───────┴──────────────┴───────────────────────┴──────────────────────────────────┴────────────────┘
+                                                List Global Concurrency Limits using `prefect global-concurrency-limit ls`                                                
+
+> duração das capturas no flow run c71b4302-527f-4cf1-91f2-43c34821ed6a (API /task_runs/filter)
+open-meteo      20 chamadas em  11.4 s  (piso teórico: 5 em rajada + 15 a 2.0/s = 7.5 s)
+openweathermap  20 chamadas em  26.3 s  (piso teórico: 5 em rajada + 15 a 0.8/s = 18.8 s)

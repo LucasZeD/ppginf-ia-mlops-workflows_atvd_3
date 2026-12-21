@@ -1,0 +1,7 @@
+id_execucao,data_referencia,caminho_carteira,status,total_municipios,municipios_falha,municipios_suspeitos,iniciada_em,finalizada_em
+82370fae-6ac4-4fc5-8366-46159cd6752f,2026-12-20,/opt/prefect/calango/dados/carteira.csv,falha,20,20,0,2026-12-21T01:16:12.817962+00:00,2026-12-21T01:16:14.986413+00:00
+c71b4302-527f-4cf1-91f2-43c34821ed6a,2026-12-20,/opt/prefect/calango/dados/carteira.csv,falha,20,20,0,2026-12-21T01:25:52.277854+00:00,2026-12-21T01:26:20.594037+00:00
+f685a4b2-f56f-4500-ad1e-c4486f68e5a9,2026-12-20,/opt/prefect/calango/dados/carteira_homologacao.csv,sucesso,21,1,4,2026-12-21T01:31:57.390497+00:00,2026-12-21T01:32:29.030370+00:00
+9eeab879-1ce7-4b35-ba13-356ea67f949d,2026-12-20,/opt/prefect/calango/dados/carteira.csv,sucesso,20,0,4,2026-12-21T01:33:45.139920+00:00,2026-12-21T01:34:11.451172+00:00
+e32818da-e30c-49b5-aee5-f124a2ed1c53,2026-12-20,/opt/prefect/calango/dados/carteira_homologacao.csv,sucesso,21,1,4,2026-12-21T01:36:02.155385+00:00,2026-12-21T01:36:33.264839+00:00
+761fb65c-370a-4345-8fde-1d54ca3b5d22,2026-12-20,/opt/prefect/calango/dados/carteira.csv,sucesso,20,0,4,2026-12-21T01:37:14.314324+00:00,2026-12-21T01:37:40.539611+00:00

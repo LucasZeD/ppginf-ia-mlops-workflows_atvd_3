@@ -1,0 +1,54 @@
+# Definição declarativa dos deployments, lida por "prefect deploy --all".
+name: calango-agro
+prefect-version: 3.7.6
+
+# Não há build nem push: a imagem dos workers já contém o código.
+build: null
+push: null
+
+# Ao iniciar um flow run, o worker entra no diretório do código na imagem.
+pull:
+  - prefect.deployments.steps.set_working_directory:
+      directory: /opt/prefect/calango
+
+deployments:
+  - name: coleta-diaria
+    description: Coleta climática diária às 06:00 de Brasília.
+    entrypoint: flows/coleta.py:coleta_climatica
+    work_pool:
+      name: calango-agro
+    # Agendamento no servidor, e não no notebook de um analista. O timezone
+    # explícito mantém as 06:00 locais independentemente do fuso do servidor.
+    schedules:
+      - cron: "0 6 * * *"
+        timezone: America/Sao_Paulo
+        active: true
+
+  - name: indenizacao-automatica
+    description: Indenização disparada pela conclusão com sucesso da coleta.
+    entrypoint: flows/indenizacao.py:indenizacao
+    work_pool:
+      name: calango-agro
+    # Sem schedules: o único disparo automático é o gatilho abaixo.
+    triggers:
+      # O deploy registra este gatilho como uma Automation no servidor.
+      # O evento prefect.flow-run.Completed só é emitido quando o flow run
+      # entra no estado Completed; uma coleta Failed emite
+      # prefect.flow-run.Failed e, portanto, não dispara a indenização.
+      - type: event
+        name: indenizar-apos-coleta
+        description: Executa a indenização quando a coleta diária termina com sucesso.
+        enabled: true
+        expect:
+          - prefect.flow-run.Completed
+        # Restringir aos flow runs do deployment coleta-diaria.
+        match_related:
+          prefect.resource.role: deployment
+          prefect.resource.name: coleta-diaria
+        posture: Reactive
+        threshold: 1
+        within: 0
+        # Somente o identificador do flow run da coleta trafega entre os
+        # pipelines; os dados são lidos do banco de auditoria.
+        parameters:
+          id_coleta: "{{ event.resource.id }}"

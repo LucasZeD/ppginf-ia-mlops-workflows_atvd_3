@@ -1,0 +1,22 @@
+> prefect flow-run logs 82370fae-6ac4-4fc5-8366-46159cd6752f  (recorte das linhas do flow)
+2026-12-21 01:16:12.758 | INFO    | Data de referência 2026-12-20: 40 apólices em 20 municípios
+2026-12-21 01:16:14.956 | ERROR   | Município com FALHA Uberlândia/MG: OpenWeatherMap: HTTP 401 ao consultar Uberlândia
+2026-12-21 01:16:14.956 | ERROR   | Município com FALHA Uberaba/MG: OpenWeatherMap: HTTP 401 ao consultar Uberaba
+2026-12-21 01:16:14.957 | ERROR   | Município com FALHA Patos de Minas/MG: OpenWeatherMap: HTTP 401 ao consultar Patos de Minas
+2026-12-21 01:16:14.963 | ERROR   | Município com FALHA Sete Lagoas/MG: OpenWeatherMap: HTTP 401 ao consultar Sete Lagoas
+2026-12-21 01:16:14.963 | ERROR   | Município com FALHA Divinópolis/MG: OpenWeatherMap: HTTP 401 ao consultar Divinópolis
+2026-12-21 01:16:14.963 | ERROR   | Município com FALHA Juiz de Fora/MG: OpenWeatherMap: HTTP 401 ao consultar Juiz de Fora
+2026-12-21 01:16:14.978 | INFO    | Resumo: 0 ok, 0 suspeitos, 20 com falha (100% de falhas, limite 20%)
+2026-12-21 01:16:15.946 | INFO    | Finished in state Failed('Flow run encountered an exception: ColetaComFalhaGeneralizada: 20 de 20 municípios falharam (100% > 20%); indenização não se
+  (16 linhas de FALHA omitidas)
+
+> prefect flow-run ls
+                                                Flow Runs                                                 
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃                                   ID ┃ Flow             ┃ Name             ┃ State     ┃ When          ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ 82370fae-6ac4-4fc5-8366-46159cd6752f │ coleta-climatica │ adamant-tortoise │ FAILED    │ 4 minutes ago │
+│ 01a2962b-76fa-7561-9bf7-af8d6a30748a │ coleta-climatica │ gorgeous-warthog │ SCHEDULED │ in 2 days     │
+│ 01a2962b-76fa-7b4a-8690-d92901ea9193 │ coleta-climatica │ umber-badger     │ SCHEDULED │ in 1 day      │
+│ 01a2962b-76fa-77a8-9ae5-74106a47ae0b │ coleta-climatica │ faithful-llama   │ SCHEDULED │ in 7 hours    │
+└──────────────────────────────────────┴──────────────────┴──────────────────┴───────────┴───────────────┘

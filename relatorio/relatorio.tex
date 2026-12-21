@@ -1,0 +1,236 @@
+\documentclass[portuguese]{sbc2025}
+\usepackage{float}
+\usepackage{fancyvrb}
+\usepackage{tabularray}
+\hypersetup{hidelinks}
+\graphicspath{{evidencias/}}
+\DefineVerbatimEnvironment{Comandos}{Verbatim}{fontsize=\small}
+\newcommand{\evidencia}[3][.98\linewidth]{%
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=#1]{#2}
+    \caption{#3}
+  \end{figure}
+}
+
+\jtitle{PUC Minas Pós-graduação em Engenharia de Inteligência Artificial e MLOps}
+\category{Orquestração de Workflows: relatório de atividade prática}
+\title[Atividade 03 Prefect]{Atividade 03 Prefect: monitoramento climático da Calango Agro}
+\engtitle{Parametric crop insurance pipeline with Prefect}
+\author[Lucas Zegrine Duarte]{%
+  \affil{\textbf{Lucas Zegrine Duarte} [PUC Minas |
+    \href{mailto:lucas.zegrine@gmail.com}{\textit{lucas.zegrine@gmail.com}}]}%
+}
+
+\begin{document}
+% Usar uma coluna para manter legíveis os comandos e as capturas de tela.
+\onecolumn
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyhead[L]{\footnotesize PUC Minas Pós-graduação em Engenharia de Inteligência Artificial e MLOps}%
+  \fancyfoot[C]{\small\thepage}%
+}
+{\setlength{\parindent}{0pt}\maketitle}
+\begin{abstract-pt}
+O roteiro reproduz a substituição do script de notebook de um seguro paramétrico por dois pipelines no Prefect 3.7.6, executados em Docker com servidor, Postgres e dois workers em um work pool. A coleta consulta Open-Meteo e OpenWeatherMap em paralelo para 20 municípios, confere as temperaturas das duas fontes e grava o resultado para auditoria. A indenização é disparada por uma Automation somente quando a coleta termina com sucesso. Na execução de 20 de dezembro de 2026, a coleta classificou 16 municípios como confiáveis e 4 como suspeitos, e a indenização gerou 7 pagamentos, totalizando R\$ 280.550,00, e enviou 8 apólices à conferência manual. Uma coleta com a chave recusada terminou com falha e não disparou a indenização.
+\end{abstract-pt}
+\begin{abstract-en}
+This tutorial replaces a notebook script for parametric crop insurance with two Prefect 3.7.6 pipelines running on Docker. The collection flow queries two weather APIs in parallel, cross-checks temperatures and stores an auditable daily record. An Automation triggers the indemnity flow only after a successful collection. The reference run produced 7 payouts and 8 policies for manual review; a run with a rejected API key failed and triggered nothing.
+\end{abstract-en}
+
+\section{Entender o problema e a arquitetura}
+A Calango Agro paga a indenização automaticamente quando a chuva acumulada nos 30 dias anteriores fica abaixo do limite da apólice. O piloto rodava em um script sequencial no notebook de um analista, com seis problemas: lentidão, interrupção total por um erro, coletas perdidas, pagamento sobre dado de estação defeituosa, ausência de prova e chave da API exposta no código. A solução distribui o trabalho em dois flows independentes, ilustrados na Figura~\ref{fig:arquitetura}.
+
+\begin{figure}[H]
+\centering
+\begin{Verbatim}[fontsize=\footnotesize]
+                +------------------------ Docker Compose ------------------------+
+ navegador ---->| prefect-server (API, UI, scheduler, automations)    porta 4200 |
+                |      |                                                         |
+                | postgres -- base "prefect" (estado do orquestrador)            |
+                |          +- base "calango" (auditoria: coleta e decisoes)      |
+                |      ^                                                         |
+                | worker x2 (imagem com o codigo) -- work pool "calango-agro"    |
+                +------|---------------------------------------------------------+
+                       v
+          Open-Meteo (sem chave)      OpenWeatherMap (chave no Secret Block)
+\end{Verbatim}
+\caption{Serviços do ambiente. Os flows não se chamam: a Automation do servidor liga a coleta à indenização.}
+\label{fig:arquitetura}
+\end{figure}
+
+O repositório segue a divisão abaixo. As regras de negócio ficam em funções puras, sem dependência de rede ou banco, o que permite testá-las com \texttt{pytest}.
+
+\begin{Comandos}
+flows/coleta.py            flow de coleta, tasks de captura, retries e regra dos 20%
+flows/indenizacao.py       flow de indenização, alertas e conferência manual
+calango/clima.py           clientes HTTP que não expõem a URL nos erros
+calango/regras.py          regras puras (suspeito, indenização, alerta, conferência)
+calango/armazenamento.py   esquema e gravação da auditoria no Postgres
+prefect.yaml               deployments, agendamento e gatilho da Automation
+Dockerfile, docker-compose.yml, scripts/deploy.sh, scripts/exportar_resultado.py
+\end{Comandos}
+
+\clearpage
+\section{Subir os serviços}
+Executar os comandos na raiz da atividade, com Docker Desktop em modo Linux. Antes, copiar \verb|.env.example| para \verb|.env| e preencher \verb|OWM_API_KEY|. O \verb|.env| está no \verb|.gitignore| e só é lido pelo container de deploy, que transfere a chave para o Secret Block.
+
+\begin{Comandos}
+Copy-Item .env.example .env
+docker compose up -d --build
+docker compose ps
+\end{Comandos}
+
+O \verb|Dockerfile| parte da imagem oficial \verb|prefecthq/prefect:3.7.6-python3.12|, instala \verb|requests| e \verb|psycopg| com versões fixas e copia o código para \verb|/opt/prefect/calango|. Assim, o código dos flows vai dentro da imagem dos workers, sem depender de Git ou volume compartilhado. O Postgres hospeda duas bases: \verb|prefect|, com o estado do orquestrador, e \verb|calango|, com os resultados para auditoria. Os dois workers executam \verb|prefect worker start --pool calango-agro --type process|. Com duas réplicas, a queda de um container não interrompe o consumo do pool.
+
+\evidencia[.95\linewidth]{terminal-servicos.png}{Serviços em execução: Postgres e servidor \texttt{healthy} e duas réplicas do worker.}
+\evidencia{work-pool.png}{Work pool \texttt{calango-agro} do tipo \textit{Process}, com os dois workers \textit{Online}.}
+
+\clearpage
+\section{Executar o deploy}
+O script de deploy roda em um container de uso pontual (perfil \texttt{ferramentas}) e executa quatro etapas: cria o work pool, cria os limites de taxa das APIs, grava a chave no Secret Block e registra os deployments a partir do \verb|prefect.yaml|.
+
+\begin{Comandos}
+docker compose run --rm cli bash scripts/deploy.sh
+\end{Comandos}
+
+O script \verb|registrar_secret.py| imprime apenas o tamanho da chave. Na interface, o bloco \verb|owm-api-key| exibe o valor mascarado. O flow conhece somente o nome do bloco e o lê dentro da task, então a chave não aparece como parâmetro, no código ou no repositório.
+
+\evidencia[.95\linewidth]{terminal-pos-deploy.png}{Estado após o deploy: dois deployments no pool \texttt{calango-agro}, a Automation \texttt{indenizar-apos-coleta} e o Secret Block.}
+\evidencia{secret-block.png}{Secret Block \texttt{owm-api-key} com o valor mascarado.}
+
+O agendamento é declarado no \verb|prefect.yaml| com \verb|cron: "0 6 * * *"| e \verb|timezone: America/Sao_Paulo|. O fuso explícito mantém as 06:00 locais mesmo com o servidor em UTC. O deployment da indenização não tem \verb|schedules|.
+
+\evidencia{agendamento-tz.png}{Agendamento da coleta: 06:00 todos os dias, fuso \texttt{America/Sao\_Paulo}. A próxima execução aparece como \textit{Scheduled}.}
+
+\clearpage
+\section{Entender o flow de coleta}
+O flow \verb|coleta_climatica| segue sete etapas, comentadas no código. As decisões principais estão resumidas abaixo.
+
+\textbf{Uma consulta por município.} A carteira tem 40 apólices em 20 municípios. A função \verb|municipios_unicos| deduplica por município e UF antes de qualquer chamada, então todas as apólices de um local são avaliadas com o mesmo dado.
+
+\textbf{Paralelismo pelo Prefect.} As duas fontes são submetidas com \verb|.map()| antes de qualquer espera. O \verb|ThreadPoolTaskRunner(max_workers=16)| executa as tasks simultaneamente, sem threads escritas à mão.
+
+\begin{Comandos}
+futuros_om = capturar_open_meteo.map(municipios)
+futuros_owm = capturar_openweathermap.map(municipios)
+wait(list(futuros_om) + list(futuros_owm))
+\end{Comandos}
+
+\textbf{Uma única chamada ao Open-Meteo.} Com \verb|past_days=30| e \verb|forecast_days=7|, a série diária tem 37 posições: as 30 primeiras formam o acumulado anterior a hoje, e as 7 últimas, a previsão de hoje até daqui a 6 dias. O código confere que a posição 30 é o dia corrente no fuso local. Um dia sem medição (\verb|null|) classifica o município como falha, porque somar a série ignorando o valor reduziria o acumulado e poderia gerar um pagamento indevido.
+
+\textbf{Retries com critério.} As tasks de captura têm \verb|retries=3|, esperas de 5, 15 e 30 segundos e jitter de 50\%. A função \verb|retry_condition_fn| recebe a exceção em \verb|state.data| e só autoriza nova tentativa para erros transitórios (rede, HTTP 429 e 5xx). Uma chave inválida (HTTP 401) não é repetida, o que antecipa o reconhecimento de falha generalizada.
+
+\textbf{Falha isolada sem interrupção.} Cada futuro é lido com \verb|result(raise_on_failure=False)|, que devolve a exceção em vez de lançá-la. O município recebe a situação \verb|falha| com o motivo, e os demais seguem normalmente. Ao final, se mais de 20\% dos municípios falharem, o flow lança \verb|ColetaComFalhaGeneralizada| e termina \textit{Failed}.
+
+\textbf{Erro sem a chave.} O código não usa \verb|raise_for_status()|, cuja mensagem contém a URL com \verb|appid|. Cada falha é convertida em uma exceção própria, com fonte, código HTTP e município, e a cadeia original é descartada com \verb|from None|, para que o traceback registrado pelo Prefect também não a reproduza.
+
+\section{Limitar a taxa de chamadas às APIs}
+Paralelizar sem controle dispararia todas as chamadas no mesmo instante. Isso excede a cota gratuita do OpenWeatherMap (60 chamadas por minuto) e pode ser interpretado como abuso pelo provedor. A trava usa os limites globais de concorrência do Prefect com decaimento de vagas. Cada chamada ocupa uma vaga, que se recompõe a uma taxa fixa:
+
+\begin{Comandos}
+taxa-openweathermap   rajada 5   0,8 chamada/s  (48/min, abaixo de 60/min)
+taxa-open-meteo       rajada 5   2 chamadas/s   (120/min, abaixo de 600/min)
+\end{Comandos}
+
+A chamada \verb|rate_limit(nome, strict=True)| fica dentro da task, antes da requisição. Assim, as novas tentativas também passam pela trava, e o limite ausente no servidor gera erro em vez de liberar chamadas sem controle. Como o limite é mantido pelo servidor, ele vale para todos os workers somados. Na medição, 20 chamadas ao OpenWeatherMap foram distribuídas em 26,3 s, acima do piso teórico de 18,8 s. Com 400 municípios, a coleta levaria cerca de 8,5 minutos, dentro da cota.
+
+\evidencia[.95\linewidth]{terminal-trava-taxa.png}{Limites globais de taxa e duração das capturas de uma execução, comparada ao piso teórico da taxa configurada.}
+
+\clearpage
+\section{Observar uma coleta com falha generalizada}
+A primeira execução ocorreu antes da ativação da chave recém-criada no OpenWeatherMap, que respondeu \verb|401 Invalid API key| para todos os municípios. Esse é o cenário de falha generalizada pedido no enunciado, equivalente a uma chave inválida no Secret Block. Para reproduzir com uma chave já ativa, editar o bloco \verb|owm-api-key| na interface, gravar um valor inválido e executar:
+
+\begin{Comandos}
+docker compose run --rm cli prefect deployment run "coleta-climatica/coleta-diaria"
+\end{Comandos}
+
+Os 20 municípios falharam (100\% \textgreater{} 20\%) e o flow terminou \textit{Failed}. O servidor emitiu \verb|prefect.flow-run.Failed|, que não corresponde ao gatilho da Automation, e nenhuma execução de indenização foi criada. As tasks com HTTP 401 não receberam novas tentativas. Ao final do ensaio, a busca pelo valor da chave nas 530 linhas de log gravadas pelo Prefect, nos logs dos containers e nos arquivos do projeto retornou zero ocorrências, assim como a busca por \verb|appid|.
+
+\evidencia{coleta-falha-ui.png}{Coleta \textit{Failed}. As tasks do OpenWeatherMap aparecem em vermelho e as do Open-Meteo, em verde.}
+\evidencia[.95\linewidth]{terminal-coleta-falha.png}{Log da coleta com falha e lista de flow runs: não há execução de \texttt{indenizacao} após a falha.}
+
+\clearpage
+\section{Executar a coleta com sucesso}
+Para demonstrar uma falha pontual sem alterar o código nem a carteira oficial, foi usada uma carteira de homologação, cópia de \verb|carteira.csv| com duas apólices de um município fictício com latitude 95, que as duas APIs recusam com HTTP 400.
+
+\begin{Comandos}
+docker compose run --rm cli prefect deployment run "coleta-climatica/coleta-diaria" `
+  --param caminho_carteira=/opt/prefect/calango/dados/carteira_homologacao.csv
+\end{Comandos}
+
+No gráfico da execução, as tasks de captura correm em paralelo. As barras do OpenWeatherMap se alongam porque cada task aguarda sua vaga na trava de taxa antes da requisição. Os 21 municípios terminaram em 32 s, com 16 \verb|ok|, 4 suspeitos e 1 falha (5\%). Por estar abaixo de 20\%, a coleta terminou \textit{Completed}.
+
+\evidencia{coleta-graph.png}{Coleta de homologação: capturas em paralelo, com as duas tasks do município inválido em vermelho.}
+\evidencia{coleta-logs.png}{Log da coleta com os quatro municípios suspeitos, o município com falha e o resumo.}
+
+Os quatro suspeitos são reais e estão no norte e leste de Minas Gerais. O Open-Meteo informou entre 26,3 °C e 29,8 °C, enquanto as estações do OpenWeatherMap registraram entre 21,5 °C e 24,2 °C, por volta das 22h35. Janaúba tinha acumulado de 75,8 mm, abaixo do limite de 150 mm da apólice AGR-0013, e seria indenizada pelo script original. Com a conferência cruzada, ela segue para revisão humana. O artefato de tabela publicado pela coleta mostra os valores de cada município.
+
+\evidencia[.85\linewidth]{artefato-coleta.png}{Artefato \texttt{coleta-2026-12-20} com chuva, previsão, temperatura das duas fontes e motivo da classificação.}
+
+\clearpage
+\section{Verificar a Automation e a indenização}
+O gatilho é declarado no \verb|prefect.yaml| do deployment da indenização. O \verb|prefect deploy| o registra como a Automation \verb|indenizar-apos-coleta|. Ela reage ao evento \verb|prefect.flow-run.Completed| de flow runs relacionados ao deployment \verb|coleta-diaria| e passa somente o identificador do flow run da coleta. Os dados não trafegam entre os flows: a indenização os lê do banco. Isso respeita o limite de 5.000 caracteres das Variables e permite que cada flow rode em um worker diferente.
+
+\evidencia{automation-trigger.png}{Gatilho da Automation em JSON: evento \texttt{Completed} restrito ao deployment \texttt{coleta-diaria}.}
+\evidencia[.9\linewidth]{automation.png}{Ação da Automation: executar \texttt{indenizacao-automatica} com o parâmetro \texttt{id\_coleta = \{\{ event.resource.id \}\}}.}
+
+A indenização começou dois segundos após a coleta. O cabeçalho do flow run identifica a Automation como origem. O flow confere que a coleta tem status \verb|sucesso| no banco, aplica as regras e grava as decisões.
+
+\evidencia{indenizacao-topo.png}{Flow run de indenização criado pela Automation \texttt{indenizar-apos-coleta}.}
+
+As regras seguem a prioridade do negócio. Primeiro, apólices de municípios suspeitos ou com falha vão para conferência manual, sem indenização nem alerta. Em seguida, \verb|acumulado < limite| gera indenização de \verb|valor_segurado| $\times$ \verb|fator|, calculada com \verb|Decimal|. Por fim, $\text{limite} \le \text{acumulado} \le 1{,}2 \times \text{limite}$ com previsão abaixo de 5 mm gera alerta.
+
+\evidencia[.9\linewidth]{indenizacao-logs.png}{Log da indenização: 7 indenizações (R\$ 280.550,00), 10 apólices em conferência manual e o resumo.}
+
+Nenhuma apólice entrou em alerta. Quatro apólices estavam na faixa de até 20\% acima do limite. Três delas tinham previsão de 7 dias acima de 5 mm (de 6,4 mm em Uberlândia a 14,2 mm em Uberaba), o que é coerente com dezembro, época de chuvas em Minas Gerais. A quarta, AGR-0020 de Governador Valadares, teria alerta (112,7 mm para limite de 110 mm e previsão de 0,1 mm), mas o município estava suspeito e a apólice foi corretamente para conferência manual, como exige o item 8 do enunciado. A regra é coberta por testes automatizados (\verb|tests/test_regras.py|), inclusive nos valores de fronteira.
+
+\evidencia{eventos.png}{Event Feed: \texttt{prefect.flow-run.Completed} da indenização relacionado à Automation \texttt{indenizar-apos-coleta}.}
+\evidencia[.95\linewidth]{runs.png}{Histórico de execuções: duas coletas com falha (vermelho) e as coletas e indenizações concluídas (verde).}
+
+\clearpage
+\section{Consultar o resultado gravado para auditoria}
+Cada coleta grava uma linha em \verb|coleta_execucao| e uma por município em \verb|coleta_municipio|, com as respostas das APIs em JSONB. A indenização grava em \verb|decisao_apolice| a decisão e os números usados, ligada à coleta e ao próprio flow run. Todas as tabelas têm a coluna \verb|data_referencia|. Como o banco é acessado pela rede, qualquer worker lê o resultado, inclusive em outro host.
+
+\begin{Comandos}
+docker compose exec postgres psql -U calango -d calango
+\end{Comandos}
+
+Na consulta, a carteira oficial da execução \verb|761fb65c| gerou as mesmas 7 indenizações e 8 apólices em conferência. As apólices em conferência mantêm o acumulado registrado, para que o revisor decida sem consultar outra fonte. Para Janaúba, a resposta do OpenWeatherMap identifica a estação e o instante da medição, o que permite responder a uma contestação com o dado efetivamente usado.
+
+\evidencia[.95\linewidth]{terminal-auditoria.png}{Consultas ao banco de auditoria: execuções do dia, decisões da coleta oficial e resposta bruta do OpenWeatherMap para Janaúba.}
+
+O script de exportação gera uma cópia legível por data em \verb|output/<data>/|, com as execuções, os dados por município, as decisões e as respostas brutas. Os artefatos de tabela do Prefect usam chaves por data (\verb|coleta-2026-12-20| e \verb|indenizacao-2026-12-20|) e mantêm o histórico de versões.
+
+\begin{Comandos}
+docker compose run --rm cli python scripts/exportar_resultado.py 2026-12-20
+\end{Comandos}
+
+\evidencia{artefato-historico.png}{Histórico do artefato \texttt{indenizacao-2026-12-20}: uma versão por execução de indenização do dia.}
+
+\section{Relacionar as decisões aos problemas do piloto}
+\begin{center}
+\begin{tblr}{colspec={Q[l,2.6cm] X[l]}, row{1}={font=\bfseries}, hlines, rowsep=2pt, cells={font=\small}}
+Problema & Decisão e motivo \\
+Não termina a tempo & \texttt{.map()} com \texttt{ThreadPoolTaskRunner} e uma consulta por município. O tempo passa a ser definido pela cota da API, cerca de 8,5 min para 400 municípios. \\
+Um erro para tudo & Retries apenas para erros transitórios, leitura dos futuros sem propagar a exceção e corte em 20\%: falha pontual segue para conferência, e falha generalizada encerra a coleta. \\
+Dados perdidos & Agendamento no servidor (06:00, \texttt{America/Sao\_Paulo}) e dois workers com \texttt{restart: unless-stopped}. A coleta não depende de uma máquina pessoal ligada. \\
+Pagamento indevido & Conferência das temperaturas das duas fontes, série com dia nulo tratada como falha e conferência manual sem pagamento nem alerta. \\
+Sem prova & Banco de auditoria por data, com respostas brutas, decisão e identificadores das execuções, mais artefatos por data no Prefect. \\
+Chave exposta & Secret Block lido na task, nenhum \texttt{raise\_for\_status()}, exceções próprias com \texttt{from None} e \texttt{.env} fora do repositório. Zero ocorrências da chave nos logs. \\
+Sobrecarga das APIs & Limites globais de taxa no servidor, aplicados também às novas tentativas e somados entre os workers. \\
+\end{tblr}
+\end{center}
+
+O ensaio deixa dois pontos de atenção para a operação. Os quatro suspeitos ocorreram à noite, quando o modelo do Open-Meteo e as estações do OpenWeatherMap tendem a divergir mais. Isso sugere avaliar o limiar de 3 °C conforme o horário da coleta, que em produção ocorre às 06:00. Além disso, a senha do banco de auditoria está no \verb|docker-compose.yml| por se tratar de ambiente local. Em produção, ela deve seguir o mesmo tratamento da chave, em um Secret Block.
+
+\section*{Referências}
+\begin{itemize}
+\item \href{https://docs.prefect.io/v3/}{Prefect 3. Documentação: flows, tasks, deployments, work pools e blocks.}
+\item \href{https://docs.prefect.io/v3/automate/events/automations-triggers}{Prefect 3. Automations and triggers.}
+\item \href{https://docs.prefect.io/v3/develop/global-concurrency-limits}{Prefect 3. Global concurrency limits and rate limits.}
+\item \href{https://open-meteo.com/en/docs}{Open-Meteo. Weather Forecast API.}
+\item \href{https://openweathermap.org/current}{OpenWeatherMap. Current Weather Data.}
+\end{itemize}
+\end{document}
